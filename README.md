@@ -99,7 +99,7 @@ Not bundled. The installer checks for them and tells you what's missing:
   zellij 0.42.2 exactly. The installer fetches it if no zellij is installed; if yours is
   another version, the first `aki go` downloads 0.42.2 to `~/.aki/bin/zellij` (checked
   against a pinned sha256) and leaves yours alone. Your own zellij does not list aki's
-  session: re-attach with `~/.aki/bin/zellij attach aki`
+  session: run `aki` on its own to enter it (or `~/.aki/bin/zellij attach aki`)
 
 Linux binaries are built against system OpenSSL. If `aki --version` fails on a minimal
 distro, install your distro's `openssl` / `ca-certificates` packages. macOS binaries use

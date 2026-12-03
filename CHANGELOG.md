@@ -16,6 +16,40 @@ before 0.8.22 were internal; the history starts where the public releases do.
 
 ## [Unreleased]
 
+## [0.9.24] — 2026-12-03
+
+### Added
+
+- **`aki` on its own opens your terminal session.** Run `aki` from a plain shell and it attaches
+  to the running `aki` zellij session, or starts one with a single `SHELL` tab in your project
+  and attaches. Inside the session it switches you to `SHELL`. It never reopens a session that
+  zellij saved after it ended, and it does not attach to a session an earlier aki opened: it
+  prints the command for that instead.
+
+### Changed
+
+- **Quitting zellij leaves nothing behind.** aki's session no longer keeps a saved copy or
+  session metadata, so a quit or crashed session cannot be revived later with old agent
+  commands in it, and it no longer blocks `aki go` or switching agents. This applies to
+  sessions started after the upgrade.
+- **New sessions put the `SHELL` tab first.** `aki go` still lands on its task's tab.
+- **A clearer message when a terminal tab blocks a switch.** It names the tab and the machine,
+  and says how to clear it: close the tab, or delete zellij's saved copy. It no longer
+  suggests `aki stop`, which did not help.
+- **aki's self-update waits for a message still being delivered** (for up to ten minutes), so
+  an update no longer leaves that message's turn unresolved.
+
+### Fixed
+
+- **The web stops showing "working" after an agent dies mid-turn.**
+
+### Upgrading
+
+A session an earlier aki opened keeps saving itself until it ends. Until then, `aki` prints
+the command to enter it instead of attaching. If a switch in the web is blocked by a saved
+copy of an ended session, run `~/.aki/bin/zellij delete-session aki` (or
+`zellij delete-session aki`) once on that machine.
+
 ## [0.9.23] — 2026-11-26
 
 ### Added
